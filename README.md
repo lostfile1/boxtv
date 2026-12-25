@@ -121,6 +121,25 @@ see a half-written video and will always find the description beside it.
 Change the folder with `[output] folder` in `config.toml`. A second copy of each video is kept in
 `data/episodes/` along with its script; set `keep_copy = false` to keep only the outbox copy.
 
+### Example: uploading to YouTube
+
+`examples/upload_youtube.py` is a starting point for publishing the outbox, not part of boxtv itself.
+It uploads every episode that has no `.youtube.json` marker beside it, using the title and description
+from the episode's `.json` file, then writes the marker with the video's link.
+
+```sh
+./venv/bin/pip install -r examples/requirements-youtube.txt
+./venv/bin/python examples/upload_youtube.py --auth        # once: sign in as the show's channel
+./venv/bin/python examples/upload_youtube.py --dry-run     # show what would be uploaded
+./venv/bin/python examples/upload_youtube.py               # upload as private
+```
+
+The setup steps are in the comments at the top of the script. Two things to know first:
+
+- Until your Google Cloud project passes YouTube's API audit, everything it uploads is locked to private.
+- While the OAuth app is in "Testing" status the sign-in expires after about a week, which would stop an
+  unattended run. Set it to "In production" on the OAuth consent screen.
+
 ## Measuring the experiment
 
 Every run that tries to make an episode adds one line to `data/history.jsonl` saying what happened:
