@@ -1,0 +1,13 @@
+[Unit]
+Description=boxtv: make one episode of the show if one is due
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Change these two paths and the user to match your machine.
+User=boxtv
+WorkingDirectory=/opt/boxtv
+ExecStart=/opt/boxtv/venv/bin/python -m boxtv --config /opt/boxtv/config.toml
+TimeoutStartSec=3h
+Nice=10

@@ -1,0 +1,91 @@
+# boxtv settings. Paths are relative to this file.
+
+[show]
+name = "BOX TV"          # placeholder: shown in the corner of every episode and in each title
+max_per_day = 1          # the television switches on once a day
+static_day_hour = 20     # from this hour (0-23), if no story passed the filter today, make a
+                         # "no signal" episode where they go over old theories; -1 = never
+data_dir = "data"        # state, theory log and finished episodes live here
+bible = "show_bible.txt" # the fixed text the model reads before every beat
+
+[news]
+# RSS feeds to scan, most trusted first. Check each outlet's terms before publishing with its headlines.
+feeds = [
+  "https://feeds.bbci.co.uk/news/rss.xml",
+  "https://feeds.npr.org/1001/rss.xml",
+]
+min_feeds = 1            # 2 = only cover a story that shows up in at least two feeds
+max_age_hours = 36
+# A story is skipped when its headline or summary contains any of these words.
+# Common endings are matched too: "kill" also catches kills, killed, killing, killer.
+blocklist = [
+  "kill", "dead", "death", "dies", "died", "dying", "fatal", "fatality", "murder", "homicide", "slain",
+  "shoot", "shot", "gunman", "gunfire", "stab", "stabbing", "attack", "assault", "rape", "abuse", "abusing",
+  "abuser", "molest", "suicide", "overdose", "victim", "hostage", "kidnap", "kidnapping", "abduct",
+  "terror", "terrorist", "terrorism", "massacre", "genocide", "war", "airstrike", "missile", "bomb",
+  "bombing", "explosion", "crash", "collision", "earthquake", "hurricane", "tornado", "tsunami", "flood",
+  "wildfire", "famine", "starve", "starvation", "casualty", "casualties", "injure", "injury", "injuries",
+  "wound", "hospitalized", "cancer", "funeral", "mourn", "tragedy", "tragic", "missing", "trafficking",
+  "execution", "executed", "drown", "arrest", "indicted", "convicted", "sentenced", "sexual", "obituary",
+]
+# If no big story passes the filter, a light one containing any of these words is used instead.
+fallback_topics = ["weather", "forecast", "launch", "unveil", "record", "championship", "wins", "discover"]
+
+[llm]
+# llama.cpp's server:  llama-server -m your-model.gguf --port 8080
+url = "http://127.0.0.1:8080/v1/chat/completions"
+model = "local"
+temperature = 0.9
+max_tokens = 500
+timeout = 600            # seconds per call; raise this on a slow machine
+retries = 3              # tries per beat before the run gives up
+
+[voice]
+zack = "zack"            # path to the Zack program, or "beep" for a test voice with no Zack installed
+bits = 4
+
+# One voice per character. Tune these by ear with:  zack --pitch 85 --speed 0.9 "test line"
+[voice.DIAL]
+pitch = 85
+speed = 0.9
+mouth = 0.9
+throat = 0.85
+monotone = true
+
+[voice.BLIP]
+pitch = 110
+speed = 1.0
+mouth = 1.0
+throat = 1.0
+
+[voice.MOTE]
+pitch = 190
+speed = 1.25
+mouth = 1.1
+throat = 1.2
+
+[voice.CRUMB]
+pitch = 135
+speed = 0.85
+mouth = 1.25
+throat = 1.1
+
+[video]
+width = 1280
+height = 720
+fps = 24
+crf = 20                 # lower = better picture, bigger file
+
+[output]
+# Finished episodes are dropped here as a video plus a .json file with its title and description.
+# Each file appears in one step under its final name, so a folder watcher never sees a half-written video.
+folder = "outbox"
+keep_copy = true         # also keep the video in data/episodes/; false = the outbox holds the only copy
+
+[alert]
+after_days = 3           # warn when this many days pass with no new episode; 0 = never
+# A shell command to run once per outage. The message arrives on standard input and in $BOXTV_ALERT.
+# Examples:
+#   command = "mail -s 'boxtv stopped' you@example.com"
+#   command = "curl -s -d @- https://ntfy.sh/your-topic"
+command = ""

@@ -1,0 +1,6 @@
+data/
+outbox/
+venv/
+__pycache__/
+*.pyc
+secrets.env

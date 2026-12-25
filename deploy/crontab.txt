@@ -1,0 +1,3 @@
+# Cron alternative to the systemd timer. Add with:  crontab -e
+# Runs at 7 minutes past every hour. The script exits at once when no episode is due.
+7 * * * * cd /opt/boxtv && ./venv/bin/python -m boxtv >> data/boxtv.log 2>&1
